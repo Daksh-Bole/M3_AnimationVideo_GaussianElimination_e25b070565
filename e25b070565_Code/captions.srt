@@ -1,0 +1,163 @@
+1
+00:00:00,800 --> 00:00:06,180
+Hi, I'm Dakshraj Bole, and this video is about Gaussian elimination.
+
+2
+00:00:06,300 --> 00:00:11,363
+Here are three equations with three unknowns: x, y and z.
+
+3
+00:00:11,483 --> 00:00:22,380
+We could guess. Try x = 3, y = 1, z = 2. The first equation works, the second works, but the third one fails.
+
+4
+00:00:22,500 --> 00:00:31,730
+Guessing gets hopeless fast. Is there a step-by-step method that always works, so mechanical that even a computer can follow it?
+
+5
+00:00:31,850 --> 00:00:36,497
+There is, and it's called Gaussian elimination. Let's build it.
+
+6
+00:00:38,317 --> 00:00:44,213
+First, notation. Any linear system can be written as A x = b.
+
+7
+00:00:44,333 --> 00:00:51,897
+A is the coefficient matrix, x is the vector of unknowns, and b holds the right-hand sides.
+
+8
+00:00:52,017 --> 00:01:03,330
+Only the numbers matter, so we glue A and b into one augmented matrix. Each row is one equation, which we call R1, R2 and R3.
+
+9
+00:01:03,450 --> 00:01:16,013
+We are allowed exactly three moves, the elementary row operations: swap two rows, multiply a row by a non-zero number, or add a multiple of one row to another.
+
+10
+00:01:16,133 --> 00:01:26,013
+Our goal is echelon form: a staircase where every entry below each leading entry, called a pivot, is zero.
+
+11
+00:01:26,133 --> 00:01:36,613
+By the end, you'll be able to explain how these moves solve a 3 by 3 system, and why they never change the answer.
+
+12
+00:01:38,433 --> 00:01:45,580
+Before the algebra, let's see why this works with a smaller system: two equations, two unknowns.
+
+13
+00:01:45,700 --> 00:01:54,513
+Each equation is a line: x + y = 3 in blue, and x - y = 1 in green.
+
+14
+00:01:54,633 --> 00:01:59,513
+The solution is the point on both lines: (2, 1).
+
+15
+00:01:59,633 --> 00:02:07,613
+Now a row replacement: subtract c times R1 from R2, and let c grow from 0 to 1.
+
+16
+00:02:07,733 --> 00:02:16,963
+The green line swings, but it stays pinned to the solution, because any point satisfying both equations also satisfies their combination.
+
+17
+00:02:17,083 --> 00:02:24,230
+At c = 1, x is eliminated: minus 2y = minus 2, so y = 1.
+
+18
+00:02:24,350 --> 00:02:31,913
+Substituting back into x + y = 3 gives x = 2. That's elimination, then back substitution.
+
+19
+00:02:32,033 --> 00:02:42,513
+Every row operation can be undone, so no solution is ever gained or lost. In 3D, lines become planes, but the idea is identical.
+
+20
+00:02:44,333 --> 00:02:49,397
+Now our 3 by 3 system, written as an augmented matrix.
+
+21
+00:02:49,517 --> 00:02:59,580
+Step one: we want a pivot of 1 in the top-left corner to keep the arithmetic clean, so we swap R1 and R2.
+
+22
+00:02:59,700 --> 00:03:06,013
+Step two: clear the 2 below the pivot. R2 becomes R2 minus 2 R1.
+
+23
+00:03:06,133 --> 00:03:16,813
+2 minus 2 is 0, 3 minus 2 is 1, 1 minus 2 is minus 1, and 11 minus 12 is minus 1.
+
+24
+00:03:16,933 --> 00:03:24,813
+Step three: R3 becomes R3 minus R1, which gives 0, minus 2, 1 and minus 1.
+
+25
+00:03:24,933 --> 00:03:32,497
+The first column is now clear. The next pivot is the 1 in row two, column two.
+
+26
+00:03:32,617 --> 00:03:44,763
+Step four: R3 becomes R3 plus 2 R2. Minus 2 plus 2 is 0, 1 minus 2 is minus 1, and minus 1 minus 2 is minus 3.
+
+27
+00:03:44,883 --> 00:03:53,263
+Step five: multiply R3 by minus 1, so the last row reads 0, 0, 1, 3.
+
+28
+00:03:53,383 --> 00:03:59,763
+This is echelon form: a staircase of pivots, with zeros below every pivot.
+
+29
+00:03:59,883 --> 00:04:05,780
+Now back substitution, from the bottom up. Row three says z = 3.
+
+30
+00:04:05,900 --> 00:04:11,797
+Row two says y minus z = minus 1, so y = 2.
+
+31
+00:04:11,917 --> 00:04:22,297
+Row one says x + y + z = 6, so x = 6 minus 2 minus 3, which is 1.
+
+32
+00:04:24,117 --> 00:04:32,097
+So what do these numbers mean? The solution is x = 1, y = 2, z = 3.
+
+33
+00:04:32,217 --> 00:04:42,597
+Geometrically, each equation is a plane in 3D space, and all three planes meet at exactly one point: (1, 2, 3).
+
+34
+00:04:42,717 --> 00:04:50,280
+It's the only solution because there's a pivot in every column, so there are no free variables.
+
+35
+00:04:50,400 --> 00:05:02,130
+A row of all zeros would have meant a free variable and infinitely many solutions. A row saying 0 = 5 would mean no solution at all.
+
+36
+00:05:02,250 --> 00:05:13,563
+And it checks out: 2 plus 6 plus 3 is 11, 1 plus 2 plus 3 is 6, and 1 minus 2 plus 6 is 5.
+
+37
+00:05:15,383 --> 00:05:18,063
+To recap, three takeaways.
+
+38
+00:05:18,183 --> 00:05:22,263
+One: write the system as an augmented matrix.
+
+39
+00:05:22,383 --> 00:05:29,947
+Two: row operations change the equations but never the solution set, because each one can be undone.
+
+40
+00:05:30,067 --> 00:05:40,130
+Three: eliminate below each pivot to reach echelon form, then back-substitute. The pivots tell you whether there's one solution, infinitely many, or none.
+
+41
+00:05:40,250 --> 00:05:48,630
+References, tools and my AI disclosure are on screen. Thanks for watching!
