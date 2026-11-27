@@ -17,7 +17,7 @@
 | `e25b070565_Code/make_storyboard.py` | Builds the storyboard PDF from the same script |
 | `e25b070565_Code/add_narration.py` | Lines up the recorded narration with the captions and adds it to the video |
 | `e25b070565_Code/captions.srt` | Captions for the narration |
-| `e25b070565_Code/assets/narration.opus` | My recorded voice-over |
+| `e25b070565_Code/assets/narration.m4a` | My recorded voice-over |
 
 ## Video outline
 
@@ -55,7 +55,7 @@ Requirements: Python 3, `numpy`, `matplotlib`, and `ffmpeg` on the PATH (`report
 cd e25b070565_Code
 python gaussian_elimination.py --preview 12 200   # optional: save two still frames to build/
 python gaussian_elimination.py                    # renders build/Video_silent.mp4 (one file per scene, then joined)
-python add_narration.py build/Video_silent.mp4 assets/narration.opus ../e25b070565_Video.mp4 1.55   # my recorded voice, delayed 2.35 s to match the captions
+python add_narration.py build/Video_silent.mp4 assets/narration.m4a ../e25b070565_Video.mp4 0.42   # my recorded voice, lined up with the captions
 python make_storyboard.py ../e25b070565_Storyboard.pdf
 ```
 
